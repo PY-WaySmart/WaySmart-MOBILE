@@ -70,7 +70,7 @@
 
             <View
                 android:id="@+id/viewGpsDot"
-                android:layout_width="7dp"
+                android:layout_width="8dp"
                 android:layout_height="7dp"
                 android:background="@drawable/bg_dot_active" />
 
