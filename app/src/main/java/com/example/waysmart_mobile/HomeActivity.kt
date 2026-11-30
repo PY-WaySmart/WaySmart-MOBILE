@@ -1,4 +1,3 @@
-
 package com.example.waysmart_mobile
 
 import android.content.Intent
@@ -17,7 +16,7 @@ class HomeActivity : AppCompatActivity() {
         val cardPerfil = findViewById<LinearLayout>(R.id.cardPerfil)
 
         cardSolicitudes.setOnClickListener {
-            startActivity(Intent(this, servicesActivity::class.java))
+            startActivity(Intent(this, ServicesActivity::class.java))
         }
 
         cardVehiculo.setOnClickListener {
@@ -29,4 +28,3 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 }
-
