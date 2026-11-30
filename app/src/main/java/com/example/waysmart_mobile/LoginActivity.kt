@@ -18,6 +18,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import java.security.GeneralSecurityException
 
 class LoginActivity : AppCompatActivity() {
 
@@ -107,7 +108,18 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if ((email != VALID_EMAIL) || (password != VALID_PASSWORD)) {
+            val isDemoAccount = email == VALID_EMAIL && password == VALID_PASSWORD
+            val isLocalAccount = if (resources.getBoolean(R.bool.local_registration_mode)) {
+                try {
+                    LocalDevelopmentAccounts.authenticate(applicationContext, email, password)
+                } catch (_: GeneralSecurityException) {
+                    false
+                }
+            } else {
+                false
+            }
+
+            if (!isDemoAccount && !isLocalAccount) {
                 Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_LONG).show()
                 etEmail.error = "Usuario no encontrado o credenciales incorrectas"
                 etEmail.requestFocus()
@@ -115,6 +127,16 @@ class LoginActivity : AppCompatActivity() {
             }
 
             Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
+            if (isLocalAccount) {
+                LocalDevelopmentAccounts.getUserDetails(applicationContext, email)?.let { details ->
+                    getSharedPreferences(ProfileActivity.PREFS_NAME, MODE_PRIVATE)
+                        .edit()
+                        .putString(ProfileActivity.KEY_NOMBRE, details.fullName)
+                        .putString(ProfileActivity.KEY_CORREO, email)
+                        .putString(ProfileActivity.KEY_TELEFONO, details.phone)
+                        .apply()
+                }
+            }
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
             finish()

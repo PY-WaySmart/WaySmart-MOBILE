@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D253F"
+    android:background="@drawable/bg_screen_premium"
     android:orientation="vertical">
 
     <!-- Barra Superior -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:background="#154373"
+        android:background="@drawable/bg_home_header"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="12dp">
@@ -21,7 +23,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Volver"
             android:src="@android:drawable/ic_media_previous"
-            android:tint="#FFFFFF" />
+            app:tint="#FFFFFF" />
 
         <TextView
             android:id="@+id/tv_delivery_header"
@@ -37,7 +39,8 @@
     <!-- Contenido Principal -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true">
 
         <LinearLayout
@@ -50,9 +53,21 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#133356"
+                android:background="@drawable/bg_auth_panel"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tv_delivery_demo_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_status_pending"
+                    android:padding="9dp"
+                    android:text="@string/delivery_demo_notice"
+                    android:textColor="@color/status_pending_text"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tv_delivery_estado"
@@ -99,6 +114,43 @@
                     android:textColor="#90E0EF"
                     android:textSize="18sp"
                     android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_delivery_route_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tv_delivery_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:textColor="@color/ws_cyan_400"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/deliveryProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="15dp"
+                    android:indeterminate="false"
+                    android:max="3"
+                    android:progress="0"
+                    android:progressTint="@color/ws_cyan_400"
+                    android:progressBackgroundTint="@color/ws_navy_800" />
+
+                <TextView
+                    android:id="@+id/tv_delivery_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
             </LinearLayout>
 
 
@@ -108,7 +160,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:layout_marginTop="18dp"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginBottom="24dp"
+                tools:ignore="WebViewLayout" />
 
 
             <!-- Botón 1: Aceptar -->
@@ -155,4 +208,6 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <include layout="@layout/view_bottom_navigation" />
 </LinearLayout>

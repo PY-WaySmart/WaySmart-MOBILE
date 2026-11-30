@@ -20,15 +20,37 @@
     <color name="waysmart_text_primary">#0F172A</color>
     <color name="waysmart_text_secondary">#64748B</color>
 
-    <!-- WaySmart Cobalt & Deep Navy Premium UI Palette -->
-    <color name="bg_abyss">#060B19</color>
-    <color name="bg_navy">#0B1636</color>
-    <color name="bg_cobalt">#1D4ED8</color>
+    <!-- WaySmart premium design tokens -->
+    <color name="ws_navy_950">#07142B</color>
+    <color name="ws_navy_900">#0A1D3F</color>
+    <color name="ws_navy_800">#10294F</color>
+    <color name="ws_blue_700">#1D4ED8</color>
+    <color name="ws_blue_600">#2563EB</color>
+    <color name="ws_blue_500">#3B82F6</color>
+    <color name="ws_indigo_500">#6366F1</color>
+    <color name="ws_violet_600">#7C3AED</color>
+    <color name="ws_cyan_400">#60A5FA</color>
+    <color name="ws_text_primary">#F3F5FF</color>
+    <color name="ws_text_secondary">#A7AEC8</color>
+    <color name="ws_border">#403B82F6</color>
+    <color name="ws_surface_glass">#B30A1D3F</color>
+    <color name="ws_ripple">#3360A5FA</color>
+    <color name="ws_input_surface">#D910294F</color>
+    <color name="ws_input_surface_focused">#E61B3764</color>
+    <color name="ws_input_border_focused">#B33B82F6</color>
+    <color name="ws_accent_violet">#7C3AED</color>
+    <color name="ws_success">#75E7B0</color>
+    <color name="ws_spinner_surface">#E8F0FF</color>
+
+    <!-- Legacy aliases retained for existing screens -->
+    <color name="bg_abyss">@color/ws_navy_950</color>
+    <color name="bg_navy">@color/ws_navy_900</color>
+    <color name="bg_cobalt">@color/ws_blue_700</color>
     <color name="bg_royal">#2563EB</color>
     <color name="cyan_bright">#38BDF8</color>
     <color name="ice_muted">#CBD5E1</color>
-    <color name="glass_surface">#AD0B1636</color>
-    <color name="glass_border">#3838BDF8</color>
+    <color name="glass_surface">@color/ws_surface_glass</color>
+    <color name="glass_border">@color/ws_border</color>
     <color name="status_active_text">#86EFAC</color>
     <color name="status_active_border">#5922C55E</color>
     <color name="status_active_bg">#2022C55E</color>

@@ -62,7 +62,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:background="@drawable/bg_status_active"
+            android:background="@drawable/bg_status_pending"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="10dp"
@@ -72,14 +72,15 @@
                 android:id="@+id/viewGpsDot"
                 android:layout_width="8dp"
                 android:layout_height="7dp"
-                android:background="@drawable/bg_dot_active" />
+                android:background="@drawable/bg_dot_pending" />
 
             <TextView
+                android:id="@+id/tvVehicleMode"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
-                android:text="@string/chip_gps"
-                android:textColor="@color/status_active_text"
+                android:text="@string/vehicle_local_status"
+                android:textColor="@color/status_pending_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -149,7 +150,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_status_active"
+                    android:background="@drawable/bg_status_pending"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="4dp"
                     android:textColor="@color/status_active_text"
@@ -157,7 +158,7 @@
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvVehiclePlate"
-                    tools:text="● Activo" />
+                    tools:text="DATOS LOCALES" />
 
                 <!-- Halo + Moto protagonizando la izquierda -->
                 <FrameLayout
@@ -398,39 +399,170 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_glass_card"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="15dp">
 
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:contentDescription="Insurance"
-                    android:src="@drawable/ic_shield_check" />
-
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shield_check" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/label_insurance"
-                        android:textColor="@color/white"
-                        android:textSize="14sp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:text="@string/vehicle_documents_title"
+                        android:textColor="@color/ws_text_primary"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/val_insurance"
-                        android:textColor="@color/status_active_text"
-                        android:textSize="12sp" />
+                        android:background="@drawable/bg_status_pending"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
+                        android:text="@string/vehicle_local_badge"
+                        android:textColor="@color/status_pending_text"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-            </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvSoatStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:text="@string/vehicle_expiry_not_set"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSoatDate"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:text="@string/vehicle_set_expiry"
+                        android:textAllCaps="false"
+                        android:textSize="10sp"
+                        app:strokeColor="@color/ws_blue_500"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAttachSoat"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:text="@string/vehicle_attach_document"
+                        android:textAllCaps="false"
+                        android:textSize="10sp"
+                        app:backgroundTint="@color/ws_blue_700"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvSoatFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/vehicle_no_file"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="10sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="13dp"
+                    android:background="@color/ws_border" />
+
+                <TextView
+                    android:id="@+id/tvTechStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehicle_tech_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTechExpiry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/vehicle_expiry_not_set"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTechDate"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:text="@string/vehicle_set_expiry"
+                        android:textAllCaps="false"
+                        android:textSize="10sp"
+                        app:strokeColor="@color/ws_blue_500"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAttachTech"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:text="@string/vehicle_attach_document"
+                        android:textAllCaps="false"
+                        android:textSize="10sp"
+                        app:backgroundTint="@color/ws_blue_700"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTechFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/vehicle_no_file"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_welcome_feature"
+                    android:padding="10dp"
+                    android:text="@string/vehicle_document_local_note"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="10sp"
+                    android:lineSpacingExtra="2dp" />
+                </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
@@ -441,7 +573,7 @@
         android:layout_width="0dp"
         android:layout_height="54dp"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="12dp"
         android:background="@drawable/bg_gradient_button"
         android:drawableStart="@drawable/ic_edit"
         android:drawablePadding="10dp"
@@ -453,6 +585,15 @@
         android:textSize="15sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
+        app:layout_constraintBottom_toTopOf="@id/homeBottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <include
+        android:id="@+id/homeBottomNavigation"
+        layout="@layout/view_bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="68dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

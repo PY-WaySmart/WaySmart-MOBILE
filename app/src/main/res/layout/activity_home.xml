@@ -1,176 +1,365 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#C7E8FC"
-    android:orientation="vertical">
+    android:background="@drawable/bg_screen_premium"
+    android:orientation="vertical"
+    tools:context=".HomeActivity">
 
-    <!-- Encabezado -->
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="170dp"
-        android:background="@drawable/bg_home_header"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="24dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls">
 
-        <!-- Avatar -->
-        <TextView
-            android:id="@+id/tvAvatar"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/bg_avatar"
-            android:gravity="center"
-            android:text="👤"
-            android:textSize="32sp" />
-
-        <!-- Saludo -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hola,"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp" />
-
-            <TextView
-                android:id="@+id/tvNombreRepartidor"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Repartidor"
-                android:textColor="#FFFFFF"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- Contenedor de tarjetas -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="20dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="28dp">
 
-        <!-- Primera fila -->
         <LinearLayout
+            android:id="@+id/homeHero"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_home_header"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp">
 
-            <!-- Solicitudes -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                app:cardBackgroundColor="@color/ws_navy_900"
+                app:cardCornerRadius="29dp"
+                app:cardElevation="0dp">
+
+            <ImageView
+                android:id="@+id/tvAvatar"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:contentDescription="@string/home_profile_avatar"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_auth_person" />
+            </androidx.cardview.widget.CardView>
+
             <LinearLayout
-                android:id="@+id/cardSolicitudes"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="6dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_card_solicitudes"
-                android:clickable="true"
-                android:elevation="4dp"
-                android:focusable="true"
-                android:gravity="center"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="📋"
-                    android:textSize="36sp" />
+                    android:text="@string/home_greeting"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="14sp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvNombreRepartidor"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Solicitudes"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp" />
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/home_default_name"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
 
+                <TextView
+                    android:id="@+id/tvHomeDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:textColor="@color/ws_cyan_400"
+                    android:textSize="11sp"
+                    tools:text="lunes, 30 de noviembre" />
             </LinearLayout>
 
-            <!-- Mi vehículo -->
-            <LinearLayout
-                android:id="@+id/cardVehiculo"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_card_vehiculo"
+            <TextView
+                android:id="@+id/btnHomeLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_auth_icon"
                 android:clickable="true"
-                android:elevation="4dp"
                 android:focusable="true"
                 android:gravity="center"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="🚘"
-                    android:textSize="36sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mi Vehículo"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp" />
-
-            </LinearLayout>
-
+                android:minWidth="42dp"
+                android:paddingHorizontal="10dp"
+                android:text="@string/home_logout"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Segunda fila -->
         <LinearLayout
+            android:id="@+id/cardAvailability"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_auth_panel"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
 
-            <!-- Mi perfil -->
-            <LinearLayout
-                android:id="@+id/cardPerfil"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_card_perfil"
-                android:clickable="true"
-                android:elevation="4dp"
-                android:focusable="true"
+            <TextView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@null"
                 android:gravity="center"
+                android:text="🧭"
+                android:textSize="21sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="👤"
-                    android:textSize="36sp" />
+                    android:text="@string/home_availability_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvAvailabilityStatus"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Mi Perfil"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp" />
-
+                    android:layout_marginTop="3dp"
+                    android:text="@string/home_availability_off"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- Espacio libre -->
-            <View
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_margin="6dp"
-                android:layout_weight="1" />
-
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAvailability"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_button_primary"
+                android:minWidth="104dp"
+                android:paddingHorizontal="12dp"
+                android:text="@string/home_availability_enable"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/tvLocalModeNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:gravity="center"
+            android:text="@string/home_local_mode_note"
+            android:textColor="@color/ws_text_secondary"
+            android:textSize="10sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="11dp"
+            android:text="@string/home_shortcuts_title"
+            android:textColor="@color/ws_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/cardSolicitudes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_home_quick_action"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@null"
+                android:gravity="center"
+                android:text="📋"
+                android:textSize="23sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="13dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_requests_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/home_requests_description"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/home_open_section"
+                android:text="›"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardVehiculo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_home_quick_action"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@null"
+                android:gravity="center"
+                android:text="🚗"
+                android:textSize="23sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="13dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_vehicle_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/home_vehicle_description"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/home_open_section"
+                android:text="›"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_home_quick_action"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@null"
+                android:gravity="center"
+                android:text="👤"
+                android:textSize="23sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="13dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_profile_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="@string/home_profile_description"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/home_open_section"
+                android:text="›"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_welcome_feature"
+            android:gravity="center"
+            android:padding="14dp"
+            android:text="@string/home_footer_tip"
+            android:textColor="@color/ws_text_secondary"
+            android:textSize="11sp" />
     </LinearLayout>
+    </ScrollView>
 
+    <include layout="@layout/view_bottom_navigation" />
 </LinearLayout>
