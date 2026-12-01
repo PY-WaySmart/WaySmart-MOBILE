@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_premium"
+    android:orientation="vertical"
+    tools:context=".ServicesActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@drawable/bg_home_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <ImageButton
+            android:id="@+id/btnAtras"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/auth_back"
+            android:padding="8dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/ws_text_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/services_title"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/services_subtitle"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_auth_hero"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/services_hero_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/services_hero_description"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="11sp"
+                    android:lineSpacingExtra="3dp" />
+
+                <EditText
+                    android:id="@+id/etServiceSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="13dp"
+                    android:background="@drawable/bg_input_field_premium"
+                    android:drawableStart="@drawable/ic_auth_email"
+                    android:drawablePadding="9dp"
+                    android:drawableTint="@color/ws_text_secondary"
+                    android:hint="@string/services_search_hint"
+                    android:inputType="text"
+                    android:paddingHorizontal="12dp"
+                    android:singleLine="true"
+                    android:textColor="@color/ws_text_primary"
+                    android:textColorHint="@color/ws_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvServiceDataNotice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_status_pending"
+                    android:padding="10dp"
+                    android:text="@string/services_demo_notice"
+                    android:textColor="@color/status_pending_text"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="9dp"
+                android:text="@string/services_filter_title"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/filterAll"
+                    style="@style/WaySmartBottomNavItem"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_status_active"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/services_filter_all"
+                    android:textColor="@color/ws_cyan_400"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/filterNearest"
+                    style="@style/WaySmartBottomNavItem"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_auth_icon"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/services_filter_nearest"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/filterPay"
+                    style="@style/WaySmartBottomNavItem"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_auth_icon"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/services_filter_pay"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/filterSaved"
+                    style="@style/WaySmartBottomNavItem"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:background="@drawable/bg_auth_icon"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/services_filter_saved"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="19dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/services_available_heading"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvServiceCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_auth_icon"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:textColor="@color/ws_cyan_400"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    tools:text="4 rutas" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/serviceList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvServiceEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_auth_panel"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:padding="22dp"
+                android:text="@string/services_empty"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/view_bottom_navigation" />
+</LinearLayout>

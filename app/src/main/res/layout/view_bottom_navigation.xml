@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="68dp"
+    android:background="@drawable/bg_auth_panel"
+    android:elevation="10dp"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingHorizontal="5dp"
+    android:paddingVertical="6dp">
+
+    <TextView
+        android:id="@+id/navHome"
+        style="@style/WaySmartBottomNavItem"
+        android:contentDescription="@string/nav_home"
+        android:text="⌂\nInicio" />
+
+    <TextView
+        android:id="@+id/navServices"
+        style="@style/WaySmartBottomNavItem"
+        android:contentDescription="@string/nav_services"
+        android:text="📦\nServicios" />
+
+    <TextView
+        android:id="@+id/navVehicle"
+        style="@style/WaySmartBottomNavItem"
+        android:contentDescription="@string/nav_vehicle"
+        android:text="🚘\nVehículo" />
+
+    <TextView
+        android:id="@+id/navProfile"
+        style="@style/WaySmartBottomNavItem"
+        android:contentDescription="@string/nav_profile"
+        android:text="👤\nPerfil" />
+
+    <TextView
+        android:id="@+id/navSettings"
+        style="@style/WaySmartBottomNavItem"
+        android:contentDescription="@string/nav_settings"
+        android:text="⚙️\nAjustes" />
+</LinearLayout>

@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_premium"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="22dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="22dp"
+        android:paddingBottom="25dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnVolver"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@string/auth_back"
+                android:padding="11dp"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/ws_text_primary" />
+
+            <ImageView
+                android:id="@+id/ivLogo"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@string/welcome_logo_description"
+                android:padding="7dp"
+                android:src="@drawable/ic_waysmart_logo" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="@string/welcome_brand"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.07"
+                    android:text="@string/auth_brand_caption"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="17dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_auth_badge"
+                android:letterSpacing="0.08"
+                android:paddingHorizontal="11dp"
+                android:paddingVertical="8dp"
+                android:text="@string/register_badge"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans-serif"
+                android:letterSpacing="-0.045"
+                android:lineSpacingExtra="-1dp"
+                android:text="@string/register_hero_title"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="27sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/register_hero_description"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_auth_panel"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_auth_icon"
+                    android:gravity="center"
+                    android:text="01"
+                    android:textColor="@color/ws_cyan_400"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/register_section_account"
+                        android:textColor="@color/ws_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/register_section_account_note"
+                        android:textColor="@color/ws_text_secondary"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvVehicleLater"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:drawableStart="@drawable/ic_package"
+                android:drawablePadding="7dp"
+                android:drawableTint="@color/ws_cyan_400"
+                android:text="@string/register_vehicle_later"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_name_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etNombreCompleto"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_person"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_name_hint"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_email_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etCorreo"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_email"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_email_hint"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_phone_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_phone"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_phone_hint"
+                android:inputType="phone"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_identification_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etIdentification"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_person"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_identification_hint"
+                android:inputType="text"
+                android:maxLength="30"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_password_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_lock"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_password_hint"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginTop="5dp"
+                android:text="@string/register_password_rules"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/register_password_confirmation_label"
+                android:textColor="@color/ws_text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etPasswordConfirmation"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_input_field_premium"
+                android:drawableStart="@drawable/ic_auth_lock"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/ws_text_secondary"
+                android:hint="@string/register_password_confirmation_hint"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:paddingStart="13dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/ws_text_primary"
+                android:textColorHint="@color/ws_text_secondary"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbTerms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:buttonTint="@color/ws_cyan_400"
+                android:minHeight="48dp"
+                android:text="@string/register_terms"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/legacyVehicleFields"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/spinnerTipoVehiculo"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input_field_spinner"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:popupBackground="@color/ws_spinner_surface" />
+
+                <EditText
+                    android:id="@+id/etPlaca"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input_field_premium"
+                    android:hint="@string/register_plate_hint"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="7" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_welcome_feature"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="13dp">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_auth_icon"
+                android:contentDescription="@null"
+                android:padding="8dp"
+                android:src="@drawable/ic_shield_check" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvRegistrationModeTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_review_title"
+                    android:textColor="@color/ws_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRegistrationModeDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:lineSpacingExtra="1dp"
+                    android:text="@string/register_review_description"
+                    android:textColor="@color/ws_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRegistrarse"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_button_primary"
+            android:elevation="3dp"
+            android:gravity="center"
+            android:text="@string/register_submit"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/progressRegister"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:indeterminateTint="@color/ws_cyan_400"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingVertical="7dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/register_existing_account"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvYaTienesCuenta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:paddingStart="6dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="7dp"
+                android:text="@string/register_sign_in"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:text="@string/register_footer"
+            android:textColor="@color/ws_text_secondary"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

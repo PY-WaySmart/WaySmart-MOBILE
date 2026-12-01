@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/ws_navy_900"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/ws_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvOfferCategory"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                tools:text="📦 ENTREGA LOCAL" />
+
+            <TextView
+                android:id="@+id/tvOfferRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_status_active"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/status_active_text"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                tools:text="★ 4.9" />
+
+            <TextView
+                android:id="@+id/btnOfferFavorite"
+                android:layout_width="40dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="7dp"
+                android:background="@drawable/bg_auth_icon"
+                android:clickable="true"
+                android:contentDescription="@string/services_save_favorite"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="♡"
+                android:textColor="@color/ws_cyan_400"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvOfferRoute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:textColor="@color/ws_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="Centro · Calle 123 → El Campanario" />
+
+        <TextView
+            android:id="@+id/tvOfferAddresses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:lineSpacingExtra="3dp"
+            android:textColor="@color/ws_text_secondary"
+            android:textSize="11sp"
+            tools:text="Recoger: Calle 123 #45-67&#10;Entregar: Carrera 15 #82-40" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="@color/ws_border" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvOfferDistance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/ws_text_secondary"
+                android:textSize="10sp"
+                tools:text="📍 1.3 km · ⏱ 18 min" />
+
+            <TextView
+                android:id="@+id/tvOfferPayment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/status_active_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="$10.000" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVerDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/services_details_button"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ws_blue_600"
+            app:cornerRadius="14dp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
