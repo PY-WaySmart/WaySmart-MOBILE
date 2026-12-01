@@ -1,0 +1,23 @@
+<resources>
+    <dimen name="welcome_page_horizontal_padding">24dp</dimen>
+    <dimen name="welcome_page_vertical_padding">24dp</dimen>
+    <dimen name="welcome_brand_icon_size">52dp</dimen>
+    <dimen name="welcome_brand_icon_padding">9dp</dimen>
+    <dimen name="welcome_brand_title_size">18sp</dimen>
+    <dimen name="welcome_brand_caption_size">10sp</dimen>
+    <dimen name="welcome_section_spacing">34dp</dimen>
+    <dimen name="welcome_eyebrow_padding_horizontal">12dp</dimen>
+    <dimen name="welcome_eyebrow_padding_vertical">8dp</dimen>
+    <dimen name="welcome_title_size">36sp</dimen>
+    <dimen name="welcome_body_size">16sp</dimen>
+    <dimen name="welcome_card_padding">18dp</dimen>
+    <dimen name="welcome_card_icon_size">44dp</dimen>
+    <dimen name="welcome_card_title_size">15sp</dimen>
+    <dimen name="welcome_card_body_size">13sp</dimen>
+    <dimen name="welcome_action_spacing">12dp</dimen>
+    <dimen name="welcome_footer_spacing">22dp</dimen>
+    <dimen name="welcome_footer_size">12sp</dimen>
+    <dimen name="button_height">58dp</dimen>
+    <dimen name="button_corner_radius">18dp</dimen>
+    <dimen name="button_stroke_width">1dp</dimen>
+</resources>

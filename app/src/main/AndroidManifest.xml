@@ -13,17 +13,19 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WaySmartMOBILE">
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:theme="@style/Theme.WaySmartMOBILE">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ServicesActivity"
+            android:exported="false" />
 
         <activity
             android:name=".LoginActivity"
@@ -43,10 +45,6 @@
             android:theme="@style/Theme.WaySmartMOBILE" />
 
         <activity
-            android:name=".servicesActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".DeliveryDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -60,6 +58,10 @@
             android:name=".ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

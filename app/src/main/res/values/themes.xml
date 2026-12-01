@@ -1,9 +1,47 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.WaySmartMOBILE" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/ws_blue_600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/ws_navy_800</item>
+        <item name="colorOnPrimaryContainer">@color/ws_text_primary</item>
+        <item name="colorSecondary">@color/ws_indigo_500</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/ws_navy_900</item>
+        <item name="colorOnSurface">@color/ws_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ws_navy_800</item>
+        <item name="colorOnSurfaceVariant">@color/ws_text_secondary</item>
+        <item name="colorOutline">@color/ws_border</item>
+        <item name="colorControlHighlight">@color/ws_ripple</item>
+        <item name="android:colorAccent">@color/ws_blue_500</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/ws_navy_950</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
     </style>
 
     <style name="Theme.WaySmartMOBILE" parent="Base.Theme.WaySmartMOBILE" />
+
+    <style name="Widget.WaySmart.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="backgroundTint">@color/ws_blue_600</item>
+    </style>
+
+    <style name="Widget.WaySmart.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ws_text_primary</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="strokeColor">@color/ws_border</item>
+        <item name="strokeWidth">@dimen/button_stroke_width</item>
+        <item name="backgroundTint">@color/ws_navy_900</item>
+    </style>
 </resources>

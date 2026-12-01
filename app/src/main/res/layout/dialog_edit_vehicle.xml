@@ -261,6 +261,21 @@
             </LinearLayout>
         </LinearLayout>
 
+        <EditText
+            android:id="@+id/etVehicleYear"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:autofillHints="none"
+            android:background="@drawable/bg_input_field_premium"
+            android:hint="@string/label_model_year"
+            android:inputType="number"
+            android:maxLength="4"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/ice_muted"
+            android:textSize="14sp" />
+
         <!-- Botones Simétricos 50/50 -->
         <LinearLayout
             android:layout_width="match_parent"
